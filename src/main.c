@@ -113,7 +113,7 @@ static void on_open(GApplication *app, GFile **files, int n, const char *hint, g
 int main(int argc, char **argv)
 {
     if (argc > 1 && (!strcmp(argv[1], "-V") || !strcmp(argv[1], "--version"))) {
-        g_print("millerX %s\n", MILLERX_VERSION);
+        g_print("millerX Unleashed %s\n", MILLERX_VERSION);
         return 0;
     }
     /* Settings → Language: English anyway, the wizard's English or Viennese; "system" = the system's.

@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: millerx
-Source: https://github.com/overcatbe/millerx
+Upstream-Name: millerx-unleashed
+Source: https://github.com/overcatbe/millerx-unleashed
 
 Files: *
 Copyright: 2026 overcatbe

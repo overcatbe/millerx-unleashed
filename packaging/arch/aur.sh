@@ -1,15 +1,15 @@
 #!/bin/bash
 # The AUR package from packaging/arch/PKGBUILD, after a release is published:
-#   packaging/arch/aur.sh 0.8.2 ~/Projects/millerx-aur
+#   packaging/arch/aur.sh 0.8.6 ~/Projects/millerx-unleashed-aur
 # It takes the release tarball (not GitHub's archive link) with its real sha256 and writes
 # PKGBUILD + .SRCINFO into the AUR clone. Then: cd there, git commit, git push.
 set -e
 ver=$1; out=$2
 [ -n "$ver" ] && [ -d "$out" ] || { echo "usage: $0 VERSION AUR-DIR" >&2; exit 1; }
 here=$(cd "$(dirname "$0")" && pwd)
-url="https://github.com/overcatbe/millerx/releases/download/v$ver/millerx-$ver.tar.gz"
+url="https://github.com/overcatbe/millerx-unleashed/releases/download/v$ver/millerx-unleashed-$ver.tar.gz"
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
-curl -sfL -A 'millerx-aur/1.0 (contact@example.org)' -o "$tmp/src.tar.gz" "$url"
+curl -sfL -A 'millerx-unleashed-aur/1.0 (contact@example.org)' -o "$tmp/src.tar.gz" "$url"
 sum=$(sha256sum "$tmp/src.tar.gz" | cut -d' ' -f1)
 sed -e "s|^pkgver=.*|pkgver=$ver|" \
     -e "s|^source=.*|source=(\"\$pkgname-\$pkgver.tar.gz::\$url/releases/download/v\$pkgver/\$pkgname-\$pkgver.tar.gz\")|" \

@@ -1,6 +1,6 @@
 # GitHub can't read meson.build, so its dependency graph would only list this repo's CI actions.
-# This tells it what millerX really needs, as Debian package names; the optional ones carry
-# "optional": "true" (millerX works without them, see README "What it needs").
+# This tells it what millerX Unleashed really needs, as Debian package names; the optional ones carry
+# "optional": "true" (it works without them, see README "What it needs").
 name: dependency graph
 
 on:
@@ -15,7 +15,7 @@ jobs:
   submit:
     runs-on: ubuntu-24.04
     steps:
-      - name: Submit millerX's dependencies
+      - name: Submit millerX Unleashed's dependencies
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}

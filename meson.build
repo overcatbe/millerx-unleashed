@@ -57,7 +57,7 @@ executable(app,
   install : true)
 
 install_data('data/millerx-unleashed.desktop', install_dir : datadir / 'applications')
-# (no AppStream metainfo for Unleashed: it is a side branch, not for software centres)
+install_data('data/org.mix.millerx-unleashed.metainfo.xml', install_dir : datadir / 'metainfo')
 install_man(configure_file(input : 'data/millerx.1', output : app + '.1', copy : true))
 install_data('po/millerx.pot', install_dir : datadir / app)   # the start for people's own languages
 install_data('data/icons/millerx.svg', install_dir : datadir / 'icons/hicolor/scalable/apps',

@@ -1,47 +1,45 @@
-# millerX
+# millerX Unleashed
 
-A small, native file browser with **Miller columns**: every folder from `/` down to
-where you are sits in its own column, and the selected file is previewed on the right.
-Like a mind map of your disk. Written in C with GTK 3 and GIO.
+**millerX without the safety net.** The same small, native Miller-column file browser as
+[millerX](https://github.com/overcatbe/millerx), with one difference: you can act on any file or
+folder **without opening it**, all in one window.
 
-> **New in 0.8.6:** security fixes from rizitis' review: a program or launcher **asks before it
-> runs** · language files are checked · no previews as root · hardened build · optional
-> **Recognise files by content** (thanks, SCerovec) · after a move or trash millerX stays on the
-> parent folder. See [Security in 0.8.6](#security-in-086).
->
-> **0.8.5:** fixes a **crash in Settings** (since 0.8.3) · **Extract to…** picks any folder
-> to unpack into · Open with → **Other application…** (every installed program) and **Check file
-> type** (what the file really is, whatever its name says) · Greek complete again.
->
-> **0.8.4:** gallery icons **fill their tiles** · **Tiny** thumbnails (about 64 px) ·
-> **links** in italics with the link emblem · **New file** in the right-click menu · **Ctrl+Shift**
-> when dropping makes links.
->
-> **0.8.3:** the gallery shows **files only** (no folder tiles) · a folder's size and
-> gallery wait until its column is filled · **Properties of several items** in one window, mixed
-> permissions shown with a dash · **drag with the right button** (or Alt when dropping): Copy,
-> Move or **Link here** · **Compare** two files (meld, kdiff3, kompare, diffuse or your own tool).
->
-> **0.8.2:** **your own languages**: Settings → Language → "Your own…" adds a language
-> file · extra fun ones to download: [pirate, pirate-salty and LOLCAT](extras/languages/) · a busy
-> folder no longer recounts its size over and over.
->
-> **0.8.1:** Greek revised by a native speaker (thanks, rizitis!) · the preview no longer
-> stretches when millerX starts in a folder.
->
-> **0.8.0:** the preview's name is a title across the top.
->
-> **0.7.9:** the window resizes freely again (the height no longer jumps) · window titles
-> show the folder's name, so windows can be told apart in the panel.
->
-> **0.7.7–0.7.8:** languages: German and Greek, plus two joke languages, **Wizard** and
-> **Wienerisch** (Settings → Language, with "Restart now") · a clicked thumbnail lights up in its
-> column · `man millerx`.
->
-> **0.7.6:** search (Ctrl+F) · a Trash window · "Show in folder" · Checksums… · Blender pictures ·
-> thumbnail sizes · Open with → Set default.
->
-> All the details: [CHANGELOG](CHANGELOG.md).
+| | millerX | millerX Unleashed |
+| --- | --- | --- |
+| Right-click an item | selects it (its contents open to the right), the menu acts on it | only **holds** it (bold, underlined): the columns stay put, the menu acts on it |
+| Drag an item | selects it, then carries it | carries it **without selecting**: the columns stay put |
+| Drop deep down | two windows: middle-click a folder, drag between them | hold a folder under the drag for a moment and **it opens**: go down and drop inside |
+| You see what you act on | always | not always |
+
+**The trade-off, honestly:** Unleashed is faster, but you can act on things you can't see. A held
+folder's menu can rename, cut or trash a folder you haven't looked into, and a jumpy mouse or a
+slow compositor during a drag can open a folder you didn't mean and drop there. millerX makes you
+select (and so see) everything you act on, and uses two windows for two places. If you want to
+see everything you do, use millerX.
+
+**Install both and decide.** They sit side by side: `millerx` and `millerx-unleashed`, each with
+its own menu entry, and they share the settings (`~/.config/millerx`). Which design becomes
+millerX 1.0 is up to the people who use them.
+
+> **0.8.6 (first release):** everything in millerX 0.8.6, plus right-click holds, drags carry
+> without selecting, and folders open under a drag. What changed: [CHANGELOG](CHANGELOG.md).
+
+## How Unleashed works
+
+- **Right-click** an item that isn't selected: it is held, shown bold and underlined. The selection
+  and the columns stay where they are. Its menu acts on it: Open, Open in new window, Open with,
+  Cut, Copy, Paste into, Rename, Move to trash, Delete permanently, Open terminal here, Add to
+  bookmarks, Copy path, Properties. When the menu closes, the hold is gone. A right-click on the
+  selection works as in millerX.
+- **Drag** an item that isn't selected (left or right button): it is carried without being
+  selected, the columns stay put and the old selection comes back when the drag ends. A plain
+  click (press and let go without moving) selects and opens as always.
+- **Hold a folder under a drag** for 0.7 seconds and it opens, as if clicked: its column appears,
+  and you can go on down and drop inside. The window stays where the drag took it. Two limits:
+  the folder you are dragging never opens, and folders to the left of the column the drag
+  started in don't open (that would close the column the drag came from); you can still drop on
+  them.
+- Everything else is millerX, below.
 
 ### Miller columns
 
@@ -52,9 +50,9 @@ and moving up or sideways is a single click or arrow key.
 
 The technique is credited to **Mark S. Miller**, who came up with it in 1980 at
 Yale University; it was later used at Project Xanadu, Datapoint and NeXT.
-millerX carries his name.
+millerX carries his name, and so does Unleashed.
 
-![millerX: from the home folder through the columns into a gallery of holiday photos and an album](docs/tour.gif?v=082)
+![millerX (Unleashed looks the same): from the home folder through the columns into a gallery of holiday photos and an album](docs/tour.gif?v=082)
 
 ## What it does
 
@@ -89,7 +87,8 @@ millerX carries his name.
 - **Checksums** (right-click → Checksums…): MD5, SHA-1 and SHA-256 in one read, a Copy button each,
   and a field to paste the checksum you were given: ✓ or ✗.
 - **Cut, copy, paste**, compatible with Thunar's clipboard. A highlighted folder receives the paste.
-- **Drag & drop**: same file system moves, otherwise copies; Ctrl copies, Shift moves, Ctrl+Shift
+- **Drag & drop** (Unleashed: without selecting, and folders open under the drag, see above):
+  same file system moves, otherwise copies; Ctrl copies, Shift moves, Ctrl+Shift
   links. Drag with the right button (or hold Alt when dropping) and millerX asks: Copy here, Move
   here or Link here.
 - **Compare** two files: select two, right-click → Compare. It opens meld, kdiff3, kompare or
@@ -124,7 +123,7 @@ millerX carries his name.
 - **More languages:** every new language, real or just for fun, is a download in
   [extras/languages](extras/languages/) (pirate, LOLCAT, …), so millerX doesn't grow with each
   one: the four it has stay. Settings → Language → "Your own…" picks the file, checks it and
-  adds it to the list. Or write your own: copy `/usr/share/millerx/millerx.pot` to `NAME.po` and
+  adds it to the list. Or write your own: copy `/usr/share/millerx-unleashed/millerx.pot` to `NAME.po` and
   fill in the `msgstr` lines (empty ones stay English). Translators welcome: see
   [CONTRIBUTING](CONTRIBUTING.md#translations).
 - Columns follow changes on disk. Names sort case-insensitive and naturally (file2 before
@@ -150,45 +149,19 @@ The languages: Wizard, German and Greek.
 
 What changed in each version: [CHANGELOG](CHANGELOG.md).
 
-## Security in 0.8.6
+## Security
 
-**Thanks to rizitis** for a thorough security review ([#5](https://github.com/overcatbe/millerx/issues/5)).
-Everything he found is fixed in 0.8.6:
+Unleashed has everything from millerX 0.8.6, including the fixes from rizitis' security review: a
+program or launcher asks before it runs, language files are checked, no previews as root, a
+hardened build, and the optional **Recognise files by content**. Details:
+[millerX's Security in 0.8.6](https://github.com/overcatbe/millerx#security-in-086).
 
-- A double-click on a program asks first (Cancel is the default), whatever the file is called.
-- A launcher (`.desktop`) shows the command it would run and asks first (Open as text is the default).
-- Language files are checked before use; a broken one can't crash millerX any more.
-- The root window shows no previews (no pictures, video, PDFs or archive contents read as root).
-- Folders extracted from archives get normal permissions.
-- Compare runs in the background and can be stopped.
-- Built with hardening (PIE, full RELRO, stack protector, FORTIFY).
-- What a file really is, whatever its name: right-click → Open with → Check file type.
+## What Unleashed isn't
 
-**Thanks to SCerovec** for the idea of recognising files by their content. Other file managers don't
-do this, so it's off by default, for those who want to be extra careful:
+Like millerX, Unleashed is a lightweight but fully functional file manager, built around Miller
+columns. It leaves the same things out on purpose:
 
-- Settings → Folders → Recognise files → **By content, when you open a file**. millerX then reads
-  the start of the file you select or open: the preview, Properties, Open with and a double-click
-  go by what it really is (a "holiday.jpg" that is text opens in the text editor). The icons in
-  the lists stay by name, nothing is read in the background. Not a virus scanner.
-
-Tested on 2026-11-26 with a small program that only creates a marker file:
-
-| | "holiday.jpg" that is a program | a program with no extension |
-|---|---|---|
-| **Thunar 4.20.10** | picture icon, opens in the image viewer | runs it at once |
-| **Dolphin 26.08.3** | picture icon, opens in the image viewer | asks, Cancel is the default |
-| **millerX 0.8.5** | picture icon, **ran it** | ran it |
-| **millerX 0.8.6** | picture icon, asks first (by content: the preview says "Executable") | asks, Cancel is the default |
-
-Nautilus wasn't tested.
-
-## What millerX isn't
-
-millerX is a lightweight but fully functional file manager, built around Miller columns. To stay
-fast and clear, it leaves some things out on purpose:
-
-- **No tabs.** Open a second window instead (Ctrl+N or middle-click a folder); copy, paste and
+- **No tabs.** Even unleashed: open a second window instead (Ctrl+N or middle-click a folder); copy, paste and
   drag & drop work between windows.
 - **Nothing running in the background.** No daemon, no service, no indexer. When you close
   millerX, it's gone.
@@ -220,18 +193,19 @@ fast and clear, it leaves some things out on purpose:
 | F5 | reload |
 | Ctrl+Q, Ctrl+W | close |
 
-Middle-click a folder (or right-click → Open in new window) to open it in a second window.
+Middle-click a folder, or right-click it → Open in new window, to open it in a second window. In
+Unleashed the right-click doesn't open the folder in this window first.
 
 In the gallery: Ctrl/Shift+click selects several thumbnails, Ctrl+A all. Enter opens one in its
 column; Delete / Shift+Delete, Ctrl+C / Ctrl+X, F2, the Menu key and Alt+Enter work as in a column.
 
 ## What it needs
 
-One program of about 170 KB. Everything it links is already on any desktop that runs
+One program of about 170 KB (`millerx-unleashed`). Everything it links is already on any desktop that runs
 GTK 3 programs:
 
 ```
-millerx
+millerx-unleashed
 ├── GTK 3            the window, columns and dialogs
 │   └── GLib/GIO, Pango, Cairo, gdk-pixbuf   (come with GTK)
 ├── libarchive       looking into, unpacking and packing archives
@@ -257,14 +231,15 @@ the background. It works with any window manager or desktop on X11.
 ## Install
 
 Packages for **Slackware**, **Debian/Ubuntu** and **Arch** are attached to every
-[release](https://github.com/overcatbe/millerx/releases).
+[release](https://github.com/overcatbe/millerx-unleashed/releases). They install next to
+millerX; you don't have to remove it.
 
-- **Slackware**: the ready-built `millerx-*_SBo.txz` (built on 15.0, runs on -current too):
-  `installpkg millerx-*.txz` as root. Or build it yourself: download the `.SlackBuild.tar.gz`
-  and the source tarball, then as root:
-  `./millerx.SlackBuild && installpkg /tmp/millerx-*_SBo.tgz`
-- **Debian / Ubuntu**: `sudo apt install ./millerx_*.deb`
-- **Arch**: `sudo pacman -U millerx-*.pkg.tar.zst`
+- **Slackware**: the ready-built `millerx-unleashed-*_SBo.txz` (built on 15.0, runs on -current
+  too): `installpkg millerx-unleashed-*.txz` as root. Or build it yourself: download the
+  `.SlackBuild.tar.gz` and the source tarball, then as root:
+  `./millerx-unleashed.SlackBuild && installpkg /tmp/millerx-unleashed-*_SBo.tgz`
+- **Debian / Ubuntu**: `sudo apt install ./millerx-unleashed_*.deb`
+- **Arch**: `sudo pacman -U millerx-unleashed-*.pkg.tar.zst`
 
 ### Build from source (any distro)
 
@@ -280,12 +255,16 @@ ninja -C build
 sudo ninja -C build install
 ```
 
-The translations are built when `msgfmt` (gettext) is there, otherwise millerX is simply English.
+Everything installs under its own name (`millerx-unleashed`: program, menu entry, icon,
+translations, man page, polkit policy), so it never overwrites millerX.
+
+The translations are built when `msgfmt` (gettext) is there, otherwise Unleashed is simply English.
 To leave them out on purpose: `meson setup build --prefix=/usr -Dnls=disabled`.
 
 ## Settings
 
-Menu → Settings (Ctrl+,), or `~/.config/millerx/millerx.conf`:
+Menu → Settings (Ctrl+,), or `~/.config/millerx/millerx.conf`, the same file millerX uses, so
+both look and behave alike:
 
 ```ini
 [look]
@@ -319,15 +298,15 @@ compare = auto           # Compare: auto (meld, kdiff3, kompare, diffuse) or you
 [window]                 # written by millerX: where the last closed window was
 ```
 
-**"Show in folder" from a browser:** while millerX runs, it answers it (D-Bus
+**"Show in folder" from a browser:** while Unleashed runs, it answers it (D-Bus
 `org.freedesktop.FileManager1`), unless another file manager already does, such as Thunar's
-daemon. To have millerX started for it when none is running, put this into
+daemon. To have Unleashed started for it when none is running, put this into
 `~/.local/share/dbus-1/services/org.freedesktop.FileManager1.service`:
 
 ```ini
 [D-BUS Service]
 Name=org.freedesktop.FileManager1
-Exec=/usr/bin/millerx --dbus
+Exec=/usr/bin/millerx-unleashed --dbus
 ```
 
 Folders with their own sorting are kept in `~/.config/millerx/sorting.conf`, one per line
@@ -338,12 +317,14 @@ list them too, to change or remove.
 
 ## Bugs and wishes
 
-Please open an [issue](https://github.com/overcatbe/millerx/issues). How to report a bug, suggest
-an idea or add a translation: [CONTRIBUTING](CONTRIBUTING.md).
+Something about holding, dragging or folders opening under a drag: an
+[issue here](https://github.com/overcatbe/millerx-unleashed/issues). Anything else (it's the same
+in millerX): an [issue at millerX](https://github.com/overcatbe/millerx/issues), so both get the
+fix. How to report a bug, suggest an idea or add a translation: [CONTRIBUTING](CONTRIBUTING.md).
 
 ## License
 
 GPL-2.0-or-later, see [COPYING](COPYING).
 
-Forks are welcome. The name "millerX" and the logo aren't part of the license: a changed
-version needs another name and logo, see [NOTICE](NOTICE).
+millerX Unleashed is by the author of millerX. Forks are welcome; the names and the logos aren't
+part of the license: a changed version needs another name and logo, see [NOTICE](NOTICE).

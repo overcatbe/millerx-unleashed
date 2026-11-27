@@ -1,18 +1,23 @@
-Source: millerx
+Source: millerx-unleashed
 Section: utils
 Priority: optional
 Maintainer: overcatbe <1771834+overcatbe@users.noreply.github.com>
 Build-Depends: debhelper-compat (= 13), meson, ninja-build, pkgconf,
  libgtk-3-dev, libarchive-dev, libwebp-dev, gettext
 Standards-Version: 4.6.2
-Homepage: https://github.com/overcatbe/millerx
+Homepage: https://github.com/overcatbe/millerx-unleashed
 Rules-Requires-Root: no
 
-Package: millerx
+Package: millerx-unleashed
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}, hicolor-icon-theme
 Recommends: poppler-utils, pkexec, ffmpeg
-Description: small native file browser with Miller columns
+Description: Miller-column file browser that acts on folders without opening them
+ millerX Unleashed is millerX with one difference: a right-click or a drag
+ only holds a folder, the columns stay where they are, and a folder held
+ under a drag opens, so you can drop deep down in one window. Faster, but
+ you act on things you can't see. It installs next to millerX.
+ .
  millerX shows folders as columns from / to the current folder, with a
  preview on the right: pictures, PDF pages, text, archive contents and
  folder sizes. Open with, terminal here, Thunar-compatible copy and paste,

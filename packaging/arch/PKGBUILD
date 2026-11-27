@@ -1,11 +1,11 @@
 # Maintainer: overcatbe <1771834+overcatbe@users.noreply.github.com>
 # Contributor: Claude (Anthropic)
-pkgname=millerx
+pkgname=millerx-unleashed
 pkgver=0.8.6
 pkgrel=1
-pkgdesc="Lightweight but fully functional file manager with Miller columns (GTK 3)"
+pkgdesc="millerX that acts on folders without opening them: Miller-column file manager (GTK 3)"
 arch=('x86_64' 'aarch64')
-url="https://github.com/overcatbe/millerx"
+url="https://github.com/overcatbe/millerx-unleashed"
 license=('GPL-2.0-or-later')
 depends=('gtk3' 'glib2' 'libarchive' 'libwebp' 'hicolor-icon-theme')
 makedepends=('meson' 'ninja' 'gettext')

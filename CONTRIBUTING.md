@@ -1,17 +1,21 @@
-# Contributing to millerX
+# Contributing to millerX Unleashed
 
-Thanks for wanting to help! millerX is a lightweight but fully functional file manager, and it
-wants to be the one for Miller columns on Linux, next to Thunar and Dolphin. Bug reports, ideas,
-translations and code all help it get there. Here is how.
+Thanks for wanting to help! millerX Unleashed is millerX with one difference: you can act on
+files and folders without opening them (see the [README](README.md)). Everything else is shared
+with [millerX](https://github.com/overcatbe/millerx), so most fixes, ideas and translations belong
+there, and Unleashed gets them from there.
+
+- About holding, dragging without selecting, or folders opening under a drag: here.
+- Anything that is the same in millerX: at [millerX](https://github.com/overcatbe/millerx/issues).
 
 ## Bugs
 
-Open an [issue](https://github.com/overcatbe/millerx/issues) and include:
+Open an [issue](https://github.com/overcatbe/millerx-unleashed/issues) and include:
 
-- the version (`millerx --version`) and your distribution
+- the version (`millerx-unleashed --version`) and your distribution
 - what you did, what you expected, and what happened instead
 - a screenshot if it's about how something looks
-- for a crash: the last lines millerX printed when started from a terminal
+- for a crash: the last lines it printed when started from a terminal
 
 ## Ideas
 
@@ -21,8 +25,9 @@ features in it started as a forum post.
 
 ## Translations
 
-New languages, real or just for fun, go into [extras/languages](extras/languages/), not into
-the package: millerX keeps the four it has (German, Greek, Wizard, Wienerisch) and stays small.
+Translations are shared with millerX: please send them to
+[millerX](https://github.com/overcatbe/millerx), Unleashed takes them from there. New languages,
+real or just for fun, go into [extras/languages](extras/languages/), not into the package: millerX keeps the four it has (German, Greek, Wizard, Wienerisch) and stays small.
 Anyone can use one with Settings → Language → "Your own…". To add a language (here `xx`, e.g.
 `fr` or `pt_BR`):
 
