@@ -18,4 +18,8 @@ First release.
   drop can go deep down in one window. Not the dragged folder itself, and not to the left of the
   column the drag started in.
 - **Installs next to millerX:** `millerx-unleashed` with its own menu entry, icon, translations,
-  man page and polkit policy; the settings in `~/.config/millerx` are shared.
+  man page and polkit policy.
+- **Its own settings:** `~/.config/millerx-unleashed` (settings and folder sorting),
+  `~/.local/share/millerx-unleashed/languages` (your own languages), `~/.cache/millerx-unleashed`.
+  Changing one program never touches the other. Shared with every GTK program, as before:
+  bookmarks, the thumbnail cache and the optional highlight block in `gtk.css`.

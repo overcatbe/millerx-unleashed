@@ -2,7 +2,7 @@ millerX Unleashed is millerX with one difference: you can act on any
 folder without opening it. A right-click or a drag only holds a folder,
 the columns stay where they are, and a folder held still under a drag
 opens, so you can drop deep down in one window. It installs next to
-millerX (the program is millerx-unleashed) and shares its settings.
+millerX (the program is millerx-unleashed), with its own settings.
 
 millerX is a small native GTK 3 file browser with Miller columns: every
 folder from / down to the current one sits in its own column, and the

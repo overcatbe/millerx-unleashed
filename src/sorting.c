@@ -11,7 +11,7 @@ static const char *BY_NAMES[] = { "name", "date", "size", "type" };
 
 static char *sort_file(void)
 {
-    return g_build_filename(g_get_user_config_dir(), "millerx", "sorting.conf", NULL);
+    return g_build_filename(g_get_user_config_dir(), MILLERX_NAME, "sorting.conf", NULL);
 }
 
 static void ensure(void)

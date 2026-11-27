@@ -247,7 +247,7 @@ void thumbcache_auto_clean(void)
 {
     if (!LOOK.cache_auto)
         return;
-    char *dir = g_build_filename(g_get_user_cache_dir(), "millerx", NULL);
+    char *dir = g_build_filename(g_get_user_cache_dir(), MILLERX_NAME, NULL);
     char *stamp = g_build_filename(dir, "last-clean", NULL);
     struct stat st;
     gint64 now = g_get_real_time() / G_USEC_PER_SEC;

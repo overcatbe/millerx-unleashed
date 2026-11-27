@@ -18,7 +18,8 @@ select (and so see) everything you act on, and uses two windows for two places. 
 see everything you do, use millerX.
 
 **Install both and decide.** They sit side by side: `millerx` and `millerx-unleashed`, each with
-its own menu entry, and they share the settings (`~/.config/millerx`). Which design becomes
+its own menu entry and its own settings (`~/.config/millerx-unleashed`), so changing one never
+touches the other. Which design becomes
 millerX 1.0 is up to the people who use them.
 
 > **0.8.6 (first release):** everything in millerX 0.8.6, plus right-click holds, drags carry
@@ -263,8 +264,8 @@ To leave them out on purpose: `meson setup build --prefix=/usr -Dnls=disabled`.
 
 ## Settings
 
-Menu → Settings (Ctrl+,), or `~/.config/millerx/millerx.conf`, the same file millerX uses, so
-both look and behave alike:
+Menu → Settings (Ctrl+,), or `~/.config/millerx-unleashed/millerx.conf` (its own, millerX keeps
+`~/.config/millerx`):
 
 ```ini
 [look]
@@ -309,7 +310,7 @@ Name=org.freedesktop.FileManager1
 Exec=/usr/bin/millerx-unleashed --dbus
 ```
 
-Folders with their own sorting are kept in `~/.config/millerx/sorting.conf`, one per line
+Folders with their own sorting are kept in `~/.config/millerx-unleashed/sorting.conf`, one per line
 (`date`, `size`, `type` or `name`, a tab, `1` if reversed, a tab, the folder). The settings
 list them too, to change or remove.
 

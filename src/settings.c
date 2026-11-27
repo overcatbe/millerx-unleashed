@@ -13,7 +13,7 @@ Look LOOK = { NULL, 2, FALSE, PREVIEW_DEFAULT, TRUE, FALSE, .column_width = COL_
 
 static char *config_file(void)
 {
-    return g_build_filename(g_get_user_config_dir(), "millerx", "millerx.conf", NULL);
+    return g_build_filename(g_get_user_config_dir(), MILLERX_NAME, "millerx.conf", NULL);
 }
 
 static char *get_str(GKeyFile *kf, const char *sec, const char *key)
@@ -182,7 +182,7 @@ char *look_language(void)
  * Settings → Language as NAME. */
 char *own_languages_dir(void)
 {
-    return g_build_filename(g_get_user_data_dir(), "millerx", "languages", NULL);
+    return g_build_filename(g_get_user_data_dir(), MILLERX_NAME, "languages", NULL);
 }
 
 static gboolean own_name_ok(const char *name)
