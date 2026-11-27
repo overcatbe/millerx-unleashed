@@ -27,7 +27,8 @@ features in it started as a forum post.
 
 Translations are shared with millerX: please send them to
 [millerX](https://github.com/overcatbe/millerx), Unleashed takes them from there. New languages,
-real or just for fun, go into [extras/languages](extras/languages/), not into the package: millerX keeps the four it has (German, Greek, Wizard, Wienerisch) and stays small.
+real or just for fun, go into [extras/languages](extras/languages/), not into the package:
+Unleashed ships English, German and Greek only and stays small.
 Anyone can use one with Settings → Language → "Your own…". To add a language (here `xx`, e.g.
 `fr` or `pt_BR`):
 
@@ -38,7 +39,7 @@ Anyone can use one with Settings → Language → "Your own…". To add a langua
 4. Try it with "Your own…", add a line to the table in `extras/languages/README.md` and send a
    pull request.
 
-Corrections to the four built-in languages (`po/`) are just as welcome.
+Corrections to the built-in languages (`po/`) are just as welcome.
 
 ## Code
 

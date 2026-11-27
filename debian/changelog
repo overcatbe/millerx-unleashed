@@ -5,6 +5,8 @@ millerx-unleashed (0.8.6) unstable; urgency=medium
     columns stay put.
   * A drag carries the item without selecting it; a folder held under a
     drag opens, so a drop can go deep down.
-  * Installs as millerx-unleashed, next to millerX.
+  * Installs as millerx-unleashed, next to millerX, with its own settings.
+  * English, German and Greek; Wizard and Wienerisch are downloads in
+    extras/languages.
 
  -- overcatbe <1771834+overcatbe@users.noreply.github.com>  Fri, 27 Nov 2026 12:00:00 +0200

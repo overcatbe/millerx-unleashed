@@ -102,8 +102,7 @@ void look_load(void)
         g_free(LOOK.compare);
         LOOK.compare = g_strdup("auto");
     }
-    if (!LOOK.language || (strcmp(LOOK.language, "en") && strcmp(LOOK.language, "wizard")
-                              && strcmp(LOOK.language, "wienerisch") && !g_str_has_prefix(LOOK.language, "own:"))) {
+    if (!LOOK.language || (strcmp(LOOK.language, "en") && !g_str_has_prefix(LOOK.language, "own:"))) {
         g_free(LOOK.language);
         LOOK.language = g_strdup("system");
     }

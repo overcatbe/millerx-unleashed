@@ -23,3 +23,6 @@ First release.
   `~/.local/share/millerx-unleashed/languages` (your own languages), `~/.cache/millerx-unleashed`.
   Changing one program never touches the other. Shared with every GTK program, as before:
   bookmarks, the thumbnail cache and the optional highlight block in `gtk.css`.
+- **English, German and Greek only.** The joke languages Wizard and Wienerisch are downloads in
+  [extras/languages](extras/languages/), like pirate and LOLCAT (Settings → Language → "Your
+  own…").

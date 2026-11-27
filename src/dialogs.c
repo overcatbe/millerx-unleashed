@@ -1237,8 +1237,6 @@ void dialog_settings(Win *w)
     s->lang = gtk_combo_box_text_new();
     gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(s->lang), "system", _("System"));
     gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(s->lang), "en", _("English"));
-    gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(s->lang), "wizard", _("Wizard (English, of a sort)"));
-    gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(s->lang), "wienerisch", _("Wienerisch (Viennese slang)"));
 #ifdef ENABLE_NLS
     GPtrArray *own = own_languages_list();          /* people's own files, under their file names */
     for (guint i = 0; i < own->len; i++) {

@@ -117,13 +117,11 @@ millerX carries his name, and so does Unleashed.
 - **Highlight colour** of your own, chosen live in the settings, for millerX or for every
   GTK 3 program (a marked block in `~/.config/gtk-3.0/gtk.css`, removable again).
 - **Languages:** English, German and Greek, following your system; Settings → Language can
-  also pick English anyway, or one of two joke languages: **Wizard** ("Banish to the Void",
-  "Thou art not worthy") and **Wienerisch** (Viennese slang, root is "da Kaiser").
-  The Greek is looked after by rizitis, a native speaker. Only the language in use is ever
+  also pick English anyway. The Greek is looked after by rizitis, a native speaker. Only the language in use is ever
   loaded; each one is about 30 KB on disk.
 - **More languages:** every new language, real or just for fun, is a download in
-  [extras/languages](extras/languages/) (pirate, LOLCAT, …), so millerX doesn't grow with each
-  one: the four it has stay. Settings → Language → "Your own…" picks the file, checks it and
+  [extras/languages](extras/languages/) (Wizard, Wienerisch, pirate, LOLCAT, …), so Unleashed
+  doesn't grow with each one: it ships English, German and Greek only. Settings → Language → "Your own…" picks the file, checks it and
   adds it to the list. Or write your own: copy `/usr/share/millerx-unleashed/millerx.pot` to `NAME.po` and
   fill in the `msgstr` lines (empty ones stay English). Translators welcome: see
   [CONTRIBUTING](CONTRIBUTING.md#translations).
@@ -140,7 +138,7 @@ millerX carries his name, and so does Unleashed.
 
 ![The Computer column: disks, USB sticks and network, each with its free space](docs/computer.png?v=082)
 
-The languages: Wizard, German and Greek.
+The languages: Wizard (a download), German and Greek.
 
 <p>
 <img src="docs/wizard.png?v=082" width="32%" alt="Wizard: Banish to the Void, Read the runes, Add to sacred texts">
