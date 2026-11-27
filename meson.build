@@ -1,4 +1,4 @@
-project('millerx', 'c',
+project('millerx-unleashed', 'c',
   version : '0.8.6',
   license : 'GPL-2.0-or-later',
   meson_version : '>= 0.60',
@@ -29,10 +29,13 @@ endif
 msgfmt = find_program('msgfmt', required : get_option('nls'))
 if msgfmt.found()
   i18n = import('i18n')
-  add_project_arguments('-DENABLE_NLS', '-DGETTEXT_PACKAGE="millerx"',
+  add_project_arguments('-DENABLE_NLS', '-DGETTEXT_PACKAGE="millerx-unleashed"',
     '-DLOCALEDIR="@0@"'.format(get_option('prefix') / get_option('localedir')), language : 'c')
   subdir('po')
 endif
+
+# millerX Unleashed: every installed name differs from plain millerX, so both can be installed side by side
+app = meson.project_name()          # millerx-unleashed: program, icon, translations, polkit
 
 bindir = get_option('prefix') / get_option('bindir')
 datadir = get_option('prefix') / get_option('datadir')
@@ -40,31 +43,33 @@ datadir = get_option('prefix') / get_option('datadir')
 add_project_arguments(
   '-DMILLERX_VERSION="@0@"'.format(meson.project_version()),
   '-DMILLERX_BINDIR="@0@"'.format(bindir),
-  '-DMILLERX_POT="@0@"'.format(datadir / 'millerx' / 'millerx.pot'),
-  '-DMILLERX_POLICY="@0@"'.format(datadir / 'polkit-1' / 'actions' / 'org.mix.millerx.policy'),
+  '-DMILLERX_NAME="@0@"'.format(app),
+  '-DMILLERX_POT="@0@"'.format(datadir / app / 'millerx.pot'),
+  '-DMILLERX_POLICY="@0@"'.format(datadir / 'polkit-1' / 'actions' / ('org.mix.' + app + '.policy')),
   '-Wno-unused-parameter', '-Wno-missing-field-initializers',
   language : 'c')
 
-executable('millerx',
+executable(app,
   'src/main.c', 'src/settings.c', 'src/util.c', 'src/column.c', 'src/preview.c',
   'src/job.c', 'src/window.c', 'src/places.c', 'src/dialogs.c', 'src/thumbcache.c', 'src/sorting.c', 'src/highlight.c', 'src/trash.c', 'src/search.c',
   'src/archive.c', 'src/mocheck.c',
   dependencies : deps,
   install : true)
 
-install_data('data/millerx.desktop', install_dir : datadir / 'applications')
-install_data('data/org.mix.millerx.metainfo.xml', install_dir : datadir / 'metainfo')
-install_man('data/millerx.1')
-install_data('po/millerx.pot', install_dir : datadir / 'millerx')   # the start for people's own languages
-install_data('data/icons/millerx.svg', install_dir : datadir / 'icons/hicolor/scalable/apps')
+install_data('data/millerx-unleashed.desktop', install_dir : datadir / 'applications')
+# (no AppStream metainfo for Unleashed: it is a side branch, not for software centres)
+install_man(configure_file(input : 'data/millerx.1', output : app + '.1', copy : true))
+install_data('po/millerx.pot', install_dir : datadir / app)   # the start for people's own languages
+install_data('data/icons/millerx.svg', install_dir : datadir / 'icons/hicolor/scalable/apps',
+  rename : app + '.svg')
 foreach s : ['16', '24', '32', '48', '64', '128', '256']
   install_data('data/icons/millerx-' + s + '.png',
     install_dir : datadir / 'icons/hicolor' / (s + 'x' + s) / 'apps',
-    rename : 'millerx.png')
+    rename : app + '.png')
 endforeach
 
 policy = configure_file(
   input : 'data/org.mix.millerx.policy.in',
-  output : 'org.mix.millerx.policy',
-  configuration : {'BINDIR' : bindir})
+  output : 'org.mix.' + app + '.policy',
+  configuration : {'BINDIR' : bindir, 'APP' : app})
 install_data(policy, install_dir : datadir / 'polkit-1/actions')

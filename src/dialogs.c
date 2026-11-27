@@ -1392,9 +1392,9 @@ void dialog_settings(Win *w)
 
 void dialog_about(Win *w)
 {
-    gtk_show_about_dialog(GTK_WINDOW(w->window), "program-name", "millerX", "version", MILLERX_VERSION,
+    gtk_show_about_dialog(GTK_WINDOW(w->window), "program-name", "millerX Unleashed", "version", MILLERX_VERSION,
                           "comments", _("Files in Miller columns, from / to where you are."),
-                          "logo-icon-name", "millerx", "modal", TRUE, NULL);
+                          "logo-icon-name", MILLERX_NAME, "modal", TRUE, NULL);
 }
 
 /* ---- checksums of one file: MD5, SHA-1, SHA-256 in one read, on a worker thread ------------------ */

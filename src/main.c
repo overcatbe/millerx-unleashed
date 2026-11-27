@@ -86,7 +86,7 @@ static void on_startup(GApplication *app, gpointer d)
     sorting_load();
     thumbcache_auto_clean();
     highlight_apply();
-    gtk_window_set_default_icon_name("millerx");
+    gtk_window_set_default_icon_name(MILLERX_NAME);
 }
 
 static void on_activate(GApplication *app, gpointer d)
@@ -178,7 +178,7 @@ int main(int argc, char **argv)
         argv++;
         argc--;
     }
-    GtkApplication *app = gtk_application_new("org.mix.MillerX",
+    GtkApplication *app = gtk_application_new("org.mix.MillerXUnleashed",
                                               G_APPLICATION_HANDLES_OPEN | G_APPLICATION_NON_UNIQUE);
     g_signal_connect(app, "startup", G_CALLBACK(on_startup), NULL);
     g_signal_connect(app, "activate", G_CALLBACK(on_activate), NULL);

@@ -311,9 +311,9 @@ char *own_language_prepare(const char *name)
     char *dir = own_languages_dir();
     char *po = g_strconcat(dir, G_DIR_SEPARATOR_S, name, ".po", NULL);
     char *mo = g_strconcat(dir, G_DIR_SEPARATOR_S, name, ".mo", NULL);
-    char *base = g_build_filename(g_get_user_cache_dir(), "millerx", "language", NULL);
+    char *base = g_build_filename(g_get_user_cache_dir(), MILLERX_NAME, "language", NULL);
     char *lc = g_build_filename(base, "en@own", "LC_MESSAGES", NULL);
-    char *out = g_build_filename(lc, "millerx.mo", NULL);
+    char *out = g_build_filename(lc, MILLERX_NAME ".mo", NULL);
     gboolean ok = FALSE;
     g_mkdir_with_parents(lc, 0700);
     g_unlink(out);

@@ -74,7 +74,7 @@ static gboolean root_policy_found(void)
     if (g_file_test(ROOT_POLICY, G_FILE_TEST_EXISTS))
         return TRUE;
     for (guint i = 0; i < G_N_ELEMENTS(dirs); i++) {
-        char *p = g_build_filename(dirs[i], "org.mix.millerx.policy", NULL);
+        char *p = g_build_filename(dirs[i], "org.mix." MILLERX_NAME ".policy", NULL);
         gboolean ok = g_file_test(p, G_FILE_TEST_EXISTS);
         g_free(p);
         if (ok)
@@ -120,7 +120,7 @@ void win_open_as_root(Win *w, GFile *folder)
 {
     char *path = g_file_get_path(folder);
     char *pkexec = g_find_program_in_path("pkexec");
-    char *exe = g_build_filename(MILLERX_BINDIR, "millerx", NULL);
+    char *exe = g_build_filename(MILLERX_BINDIR, MILLERX_NAME, NULL);
     if (!pkexec) {
         win_error(w, _("Can't open as root"),
                   _("This needs polkit (the pkexec program), which isn't installed. "
@@ -1943,6 +1943,66 @@ void win_file_menu(Win *w, GList *files, GdkEventButton *ev, GtkWidget *attach)
         gtk_menu_popup_at_widget(GTK_MENU(menu), attach, GDK_GRAVITY_CENTER, GDK_GRAVITY_NORTH_WEST, NULL);
 }
 
+/* millerX Unleashed: the menu for a row that was right-clicked without being selected. Everything
+ * acts on that one file or folder; the selection and the columns stay as they are. Returns the
+ * menu, so the column can drop the row's mark when it closes. */
+GtkWidget *win_held_menu(Win *w, Column *c, GFile *f, GdkEventButton *ev)
+{
+    GList *files = g_list_append(NULL, f);
+    GFileInfo *info = mx_query_info(f, "standard::content-type,standard::type", G_FILE_QUERY_INFO_NONE,
+                                        NULL, NULL);
+    gboolean isdir = info && g_file_info_get_file_type(info) == G_FILE_TYPE_DIRECTORY;
+    const char *ct = info ? g_file_info_get_content_type(info) : NULL;
+    GtkWidget *menu = gtk_menu_new();
+    if (isdir) {
+        item(menu, w, NULL, files, NULL, A_SHOW, _("Open"), NULL, TRUE);
+        item(menu, w, NULL, NULL, f, A_NEW_WINDOW, _("Open in new window"), NULL, TRUE);
+    } else {
+        item(menu, w, NULL, files, NULL, A_OPEN, _("Open"), NULL, TRUE);
+    }
+    open_with_menu(menu, w, NULL, files, isdir ? NULL : ct, !isdir);
+    sep(menu);
+    if (all_archives(files)) {
+        item(menu, w, NULL, files, NULL, A_EXTRACT_HERE, _("Extract here"), NULL, TRUE);
+        item(menu, w, NULL, files, NULL, A_EXTRACT_TO, _("Extract to…"), NULL, TRUE);
+    }
+    item(menu, w, NULL, files, NULL, A_COMPRESS, _("Compress…"), NULL, TRUE);
+    sep(menu);
+    item(menu, w, NULL, files, NULL, A_CUT, _("Cut"), NULL, TRUE);
+    item(menu, w, NULL, files, NULL, A_COPY, _("Copy"), NULL, TRUE);
+    if (isdir) {
+        char *b = g_file_get_basename(f);
+        char *l = g_strdup_printf(_("Paste into “%s”"), b);
+        item(menu, w, NULL, files, NULL, A_PASTE_INTO, l, NULL, TRUE);
+        g_free(l);
+        g_free(b);
+    }
+    sep(menu);
+    item(menu, w, NULL, files, NULL, A_RENAME, _("Rename…"), NULL, TRUE);
+    item(menu, w, NULL, files, NULL, A_TRASH, _("Move to trash"), NULL, TRUE);
+    item(menu, w, NULL, files, NULL, A_DELETE, _("Delete permanently…"), NULL, TRUE);
+    sep(menu);
+    if (isdir) {
+        item(menu, w, NULL, NULL, f, A_TERMINAL, _("Open terminal here"), NULL, TRUE);
+        item(menu, w, NULL, NULL, f, A_BOOKMARK, _("Add to bookmarks"), NULL, TRUE);
+    } else {
+        item(menu, w, NULL, files, NULL, A_CHECKSUMS, _("Checksums…"), NULL, TRUE);
+    }
+    item(menu, w, NULL, files, NULL, A_COPY_PATH, _("Copy path"), NULL, TRUE);
+    sep(menu);
+    item(menu, w, NULL, files, NULL, A_PROPERTIES, _("Properties…"), NULL, TRUE);
+    g_clear_object(&info);
+    g_list_free(files);
+    gtk_widget_show_all(menu);
+    gtk_menu_attach_to_widget(GTK_MENU(menu), c->view, NULL);
+    g_signal_connect(menu, "deactivate", G_CALLBACK(menu_done), NULL);
+    if (ev)
+        gtk_menu_popup_at_pointer(GTK_MENU(menu), (GdkEvent *) ev);
+    else
+        gtk_menu_popup_at_widget(GTK_MENU(menu), c->view, GDK_GRAVITY_CENTER, GDK_GRAVITY_NORTH_WEST, NULL);
+    return menu;
+}
+
 /* a second window at the folder this one shows (Ctrl+N, Menu -> New window) */
 static void new_window_here(Win *w)
 {
@@ -2204,8 +2264,8 @@ Win *win_new(GtkApplication *app, GFile *start)
     gboolean first = gtk_application_get_windows(app) == NULL;
     w->window = gtk_application_window_new(app);
     g_object_set_data(G_OBJECT(w->window), "millerx-win", w);
-    gtk_window_set_title(GTK_WINDOW(w->window), _("millerX"));
-    gtk_window_set_icon_name(GTK_WINDOW(w->window), "millerx");
+    gtk_window_set_title(GTK_WINDOW(w->window), "millerX Unleashed");
+    gtk_window_set_icon_name(GTK_WINDOW(w->window), MILLERX_NAME);
     place_window(w, first);
     g_signal_connect(w->window, "configure-event", G_CALLBACK(on_configure), w);
     g_signal_connect(w->window, "window-state-event", G_CALLBACK(on_window_state), w);
@@ -2384,7 +2444,7 @@ void app_restart(GtkApplication *app)
         geom_save(&first->geom);
     char *exe = g_file_read_link("/proc/self/exe", NULL);
     if (!exe)
-        exe = g_build_filename(MILLERX_BINDIR, "millerx", NULL);
+        exe = g_build_filename(MILLERX_BINDIR, MILLERX_NAME, NULL);
     GPtrArray *argv = g_ptr_array_new_with_free_func(g_free);
     g_ptr_array_add(argv, exe);
     for (GList *l = wins; l; l = l->next) {

@@ -143,6 +143,11 @@ struct Column {
     gboolean loaded, closed;
     gboolean right_down;       /* a right press that may still become a drag (the menu comes on release) */
     double right_x, right_y;   /* where it was pressed */
+    /* millerX Unleashed: acting on a folder without selecting (and so opening) it */
+    GtkTreeRowReference *held; /* right-clicked or dragged without being selected: underlined */
+    gboolean left_wait;        /* a left press on an unselected row: a click selects on release, a drag doesn't */
+    GList *left_prev;          /* the selection before that press (GtkTreeRowReference), back after a drag */
+    GtkTreeRowReference *left_row; /* the row that press was on: what a drag from it carries */
     gboolean added_early;      /* a change on disk added a row while the folder was still being read */
     GtkListStore *store;
     GtkWidget *view, *scroller, *frame, *divider;
@@ -246,6 +251,7 @@ void win_look_changed(Win *w, gboolean resort);
 void app_sorting_changed(GtkApplication *app, const char *path);
 void win_context_menu(Win *w, Column *c, GdkEventButton *ev);
 void win_file_menu(Win *w, GList *files, GdkEventButton *ev, GtkWidget *attach);
+GtkWidget *win_held_menu(Win *w, Column *c, GFile *f, GdkEventButton *ev);
 void win_rename_file(Win *w, GFile *f);
 void win_open_default(Win *w, GFile *f);
 void win_trash(Win *w, GList *files);
