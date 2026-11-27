@@ -1,7 +1,13 @@
 # Changelog
 
-millerX Unleashed follows millerX's versions: Unleashed 0.8.6 is millerX 0.8.6 plus what is
-listed here. What changed in millerX itself: [millerX's CHANGELOG](https://github.com/overcatbe/millerx/blob/main/CHANGELOG.md).
+millerX Unleashed started from millerX 0.8.6: Unleashed 0.8.6 is millerX 0.8.6 plus what is
+listed there, and later versions add what is listed above it. What changed in millerX itself: [millerX's CHANGELOG](https://github.com/overcatbe/millerx/blob/main/CHANGELOG.md).
+
+## 0.8.7 (2026-11-27)
+
+- **Open as root on a held folder.** A right-click on a folder that isn't selected holds it, and
+  its menu had no "Open as root…", so people never found it (thanks, LQ). It is back in that
+  menu, as in millerX (and still in ≡ → "Open this folder as root…").
 
 ## 0.8.6 (2026-11-27)
 

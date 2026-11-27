@@ -1985,6 +1985,8 @@ GtkWidget *win_held_menu(Win *w, Column *c, GFile *f, GdkEventButton *ev)
     if (isdir) {
         item(menu, w, NULL, NULL, f, A_TERMINAL, _("Open terminal here"), NULL, TRUE);
         item(menu, w, NULL, NULL, f, A_BOOKMARK, _("Add to bookmarks"), NULL, TRUE);
+        if (!is_root() && LOOK.use_pkexec)
+            item(menu, w, NULL, NULL, f, A_ROOT, _("Open as root…"), NULL, TRUE);
     } else {
         item(menu, w, NULL, files, NULL, A_CHECKSUMS, _("Checksums…"), NULL, TRUE);
     }

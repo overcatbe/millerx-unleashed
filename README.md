@@ -22,6 +22,8 @@ its own menu entry and its own settings (`~/.config/millerx-unleashed`), so chan
 touches the other. Which design becomes
 millerX 1.0 is up to the people who use them.
 
+> **0.8.7:** "Open as root…" is in a held folder's menu again.
+>
 > **0.8.6 (first release):** everything in millerX 0.8.6, plus right-click holds, drags carry
 > without selecting, and folders open under a drag. What changed: [CHANGELOG](CHANGELOG.md).
 

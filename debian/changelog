@@ -1,3 +1,9 @@
+millerx-unleashed (0.8.7) unstable; urgency=medium
+
+  * A held folder's menu has "Open as root..." again.
+
+ -- overcatbe <1771834+overcatbe@users.noreply.github.com>  Fri, 27 Nov 2026 18:00:00 +0200
+
 millerx-unleashed (0.8.6) unstable; urgency=medium
 
   * First release: millerX 0.8.6 that acts on folders without opening them.

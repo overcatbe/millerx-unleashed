@@ -72,6 +72,11 @@
   </keywords>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.8.7" date="2026-11-27">
+      <description>
+        <p>A held folder's menu has "Open as root…" again.</p>
+      </description>
+    </release>
     <release version="0.8.6" date="2026-11-27">
       <description>
         <p>First release: millerX 0.8.6 that acts on folders without opening them. Right-click holds an item and its menu acts on it; a drag carries an item without selecting it; a folder held under a drag opens.</p>
