@@ -72,6 +72,11 @@
   </keywords>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.8.8" date="2026-11-28">
+      <description>
+        <p>Everything from millerX 0.8.8: trusted programs, middle-click opens a file, the status line counts right after a multi-select, Esc unselects, optional Git actions with a small Commit window (also in a held item's menu).</p>
+      </description>
+    </release>
     <release version="0.8.7" date="2026-11-27">
       <description>
         <p>A held folder's menu has "Open as root…" again.</p>

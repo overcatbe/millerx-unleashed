@@ -1,3 +1,11 @@
+millerx-unleashed (0.8.8) unstable; urgency=medium
+
+  * Everything from millerX 0.8.8: trusted programs, middle-click opens a
+    file, the status line counts right, Esc unselects, optional Git actions.
+  * A held item's menu has Git too.
+
+ -- overcatbe <1771834+overcatbe@users.noreply.github.com>  Sat, 28 Nov 2026 08:30:00 +0200
+
 millerx-unleashed (0.8.7) unstable; urgency=medium
 
   * A held folder's menu has "Open as root..." again.

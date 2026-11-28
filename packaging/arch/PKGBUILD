@@ -1,7 +1,7 @@
 # Maintainer: overcatbe <1771834+overcatbe@users.noreply.github.com>
 # Contributor: Claude (Anthropic)
 pkgname=millerx-unleashed
-pkgver=0.8.7
+pkgver=0.8.8
 pkgrel=1
 pkgdesc="millerX that acts on folders without opening them: Miller-column file manager (GTK 3)"
 arch=('x86_64' 'aarch64')

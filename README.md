@@ -22,6 +22,10 @@ its own menu entry and its own settings (`~/.config/millerx-unleashed`), so chan
 touches the other. Which design becomes
 millerX 1.0 is up to the people who use them.
 
+> **0.8.8:** everything from millerX 0.8.8: **Trusted programs** · **middle-click a file** to
+> open it · the status line counts right after a multi-select · **Esc** unselects · optional
+> **Git actions** with a small Commit window and green/red names · Settings got a **Programs** and a **Tools** tab.
+>
 > **0.8.7:** "Open as root…" is in a held folder's menu again.
 >
 > **0.8.6 (first release):** everything in millerX 0.8.6, plus right-click holds, drags carry
@@ -80,13 +84,25 @@ millerX carries his name, and so does Unleashed.
   to… (pick a folder), or Compress… to zip, tar.gz, tar.xz, tar.zst or 7z. In the background,
   with Cancel; hostile archives can't write outside the folder.
 - **Resizable columns**: drag a divider for long names, double-click for the default width.
-- **More windows**: Ctrl+N, Menu → New window, or middle-click a folder. Copy, paste and
+- **More windows**: Ctrl+N, Menu → New window, or middle-click a folder (a middle-click on a
+  file opens it, like a double-click). Copy, paste and
   drag & drop work between them, e.g. one window above the other to compare two folders.
 - **Open, Open with, Open terminal here** (your `$TERMINAL`, or the first of 17 known terminals).
   Open with → Set default picks the program a click opens that kind of file with (saved in
   `~/.config/mimeapps.list`, so Thunar and the file dialogs follow it too). Open with → Other
   application… offers every installed program, and Check file type shows in a terminal what
   `file` says the file really is, whatever its name says.
+- **Git** (optional, off by default: Settings → Tools → Git): inside a repository the
+  right-click menu (a held item's too) gets **Git ▸** Status, Log and Diff (in your terminal),
+  Add, **Commit…** (a small window: the message, and exactly which files go in) and Revert… (asks
+  first).
+  A second switch, **Colour file names by their Git state**, makes new files green and changed
+  ones red (a folder shows what's in it). millerX asks git about the folder you look at only,
+  and stores nothing itself; a repository whose own config has filters or includes, which could
+  make git run programs, stays uncoloured.
+  Git actions run git as usual: in a repository you don't trust, its own settings (pager, diff
+  tool, hooks, filters) can run programs, as with git in a terminal. Revert gives a changed file its
+  committed version back; a file that was only added stays and is just taken out of Git again.
 - **Checksums** (right-click → Checksums…): MD5, SHA-1 and SHA-256 in one read, a Copy button each,
   and a field to paste the checksum you were given: ✓ or ✗.
 - **Cut, copy, paste**, compatible with Thunar's clipboard. A highlighted folder receives the paste.
@@ -95,7 +111,7 @@ millerX carries his name, and so does Unleashed.
   links. Drag with the right button (or hold Alt when dropping) and millerX asks: Copy here, Move
   here or Link here.
 - **Compare** two files: select two, right-click → Compare. It opens meld, kdiff3, kompare or
-  diffuse, whichever is installed, or your own tool (Settings → Optional helpers → Compare with);
+  diffuse, whichever is installed, or your own tool (Settings → Programs → Compare with);
   with none of them it shows the differences itself (`diff -u`).
 - **Links** show in italics with the link emblem, in the columns and the gallery.
 - **Rename, new folder, new file, move to trash, delete permanently**, with a conflict dialog
@@ -157,6 +173,20 @@ program or launcher asks before it runs, language files are checked, no previews
 hardened build, and the optional **Recognise files by content**. Details:
 [millerX's Security in 0.8.6](https://github.com/overcatbe/millerx#security-in-086).
 
+> *"A sentience of impending doom that always follows reckless foolishness."*
+> SCerovec, on why millerX asks first
+
+**Trusted programs (0.8.8):** the question before a program, script or launcher runs has a
+**Trusted** button: it runs it, and from then on without asking, as long as it is the same file
+(its SHA-256 is remembered; changed, it asks again and says so). What your distribution
+installed doesn't ask at all: **Trust system programs (owned by root)**, on by default, lets a
+program, script or launcher run when it and every folder above it belong to root and only root
+can change them (/usr, /opt…), on Linux's own disk file systems (a FAT stick, an ISO or a
+network share mounted by root still asks, and so does a link whose folder isn't root's); your
+own files still ask. Settings → Programs lists what you
+trusted, ✕ forgets one, and has **Ask before running programs, scripts and launchers**, on by
+default; off, everything runs at once without a question.
+
 ## What Unleashed isn't
 
 Like millerX, Unleashed is a lightweight but fully functional file manager, built around Miller
@@ -188,6 +218,7 @@ columns. It leaves the same things out on purpose:
 | Ctrl+H | show hidden files |
 | Ctrl+L | location bar |
 | Ctrl+F | search here (Escape: back to the columns) |
+| Esc | unselect everything in this column |
 | Alt+Enter | properties |
 | Ctrl+N | new window at this folder |
 | Ctrl+, | settings |
@@ -195,7 +226,8 @@ columns. It leaves the same things out on purpose:
 | Ctrl+Q, Ctrl+W | close |
 
 Middle-click a folder, or right-click it → Open in new window, to open it in a second window. In
-Unleashed the right-click doesn't open the folder in this window first.
+Unleashed the right-click doesn't open the folder in this window first. Middle-click a file to
+open it.
 
 In the gallery: Ctrl/Shift+click selects several thumbnails, Ctrl+A all. Enter opens one in its
 column; Delete / Shift+Delete, Ctrl+C / Ctrl+X, F2, the Menu key and Alt+Enter work as in a column.
@@ -213,8 +245,8 @@ millerx-unleashed
 └── libwebp          WebP pictures (optional: left out if it isn't there when building)
 ```
 
-Programs it uses **if they are installed**, nothing breaks without them (Settings → Optional
-helpers shows which ones it found):
+Programs it uses **if they are installed**, nothing breaks without them (Settings → Thumbnails →
+Optional helpers shows which ones it found):
 
 | For | Program | Without it |
 | --- | --- | --- |
@@ -224,7 +256,8 @@ helpers shows which ones it found):
 | Compare two files | `meld`, `kdiff3`, `kompare` or `diffuse` (or your own, in Settings) | the differences as text (`diff -u`) |
 | Blender files' pictures | `blender-thumbnailer` (comes with Blender; also found in `/opt/blender`, else the newest `/opt/blender-*`) | the .blend icon |
 | USB sticks, Connect to server | gvfs / udisks2 | only disks already mounted |
-| Open terminal here | any terminal (`$TERMINAL` or one of 17 known) | a message saying none was found |
+| Open terminal here, Git's Status / Log / Diff | any terminal (`$TERMINAL` or one of 17 known) | a message saying none was found |
+| Git actions (off by default) | `git` | no Git menu |
 
 No Qt, no KDE or GNOME libraries, no Python, no thumbnailer service, nothing running in
 the background. It works with any window manager or desktop on X11.
@@ -281,6 +314,8 @@ recognise = name         # name (like other file managers) | content (the file y
 [browse]
 folders_first = true
 show_hidden = false
+ask_programs = true      # a program, script or launcher asks before it runs (what you trusted doesn't)
+trust_system = true      # ...except root's own (owned by root, in folders only root can change)
 
 [thumbnails]
 show = local             # local (none in network folders) | always | never
@@ -294,6 +329,8 @@ ffmpeg = true            # video frames, music covers, AVIF/HEIC
 pdftoppm = true          # PDF pages
 pkexec = true            # "Open as root"
 blender = true           # pictures saved in .blend files
+git = false              # Git actions in the right-click menu, inside a repository
+git_colours = false      # ...and file names coloured by their Git state
 compare = auto           # Compare: auto (meld, kdiff3, kompare, diffuse) or your own command
 
 [window]                 # written by millerX: where the last closed window was
@@ -312,9 +349,17 @@ Exec=/usr/bin/millerx-unleashed --dbus
 
 Folders with their own sorting are kept in `~/.config/millerx-unleashed/sorting.conf`, one per line
 (`date`, `size`, `type` or `name`, a tab, `1` if reversed, a tab, the folder). The settings
-list them too, to change or remove.
+list them too, to change or remove. Trusted programs are in `~/.config/millerx-unleashed/trusted`
+(size, SHA-256 and path, one per line); Settings → Programs lists them.
 
 ![Settings](docs/settings.png?v=082)
+
+## Testers
+
+millerX and Unleashed are tested by the people of the
+[LinuxQuestions thread](https://www.linuxquestions.org/questions/slackware-14/miller-columns-file-manager-4175768497/):
+01micko, brobr, chrisretusn, dchmelik, FTIO, gmgf, gus3, kgha, Paulo2, pm_a_cup_of_tea,
+random_guy, rizitis and SCerovec. Thank you!
 
 ## Bugs and wishes
 
