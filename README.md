@@ -1,5 +1,12 @@
 # millerX Unleashed
 
+> **millerX Unleashed is now a setting in [millerX](https://github.com/overcatbe/millerx).**
+> Since millerX 0.9.0 there is one program again: Settings → **Unleash** → **Clicks and drags** →
+> **Unleashed** gives you everything below. This repository stays here for reference and gets no
+> more releases; 0.8.8 was its last. Install millerX 0.9.0 or newer: its first start takes over
+> your Unleashed settings, sort orders, trusted programs and own languages, with Unleashed chosen
+> (as long as millerX has no settings of its own yet). Thank you for testing it, kgha and brobr!
+
 **millerX without the safety net.** The same small, native Miller-column file browser as
 [millerX](https://github.com/overcatbe/millerx), with one difference: you can act on any file or
 folder **without opening it**, all in one window.
